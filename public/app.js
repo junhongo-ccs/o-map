@@ -21,14 +21,17 @@ const state = {
 
 // ---------- 地図 ----------
 const GSI_PALE = "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png";
-const RAPID = "https://habs.rad.naro.go.jp/rapid16/{z}/{x}/{y}.png";
+// 迅速測図は PMTiles（1つのファイルから、表示に要るタイルだけを HTTP の範囲指定で読む。ズーム0〜17、256px の PNG）。
+// 以前は農研機構のタイル配信（habs.rad.naro.go.jp/rapid16）を使っていたが、2026-12-11 に公開停止のため差し替えた
+maplibregl.addProtocol("pmtiles", new pmtiles.Protocol().tile);
+const RAPID = "pmtiles://https://data.source.coop/wata909/historical-topomaps-jp/kanto_rapid.pmtiles";
 const GSI_ATTR = '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>';
-const RAPID_ATTR = '迅速測図：<a href="https://habs.rad.naro.go.jp/" target="_blank">農研機構農業環境研究部門</a>';
+const RAPID_ATTR = '迅速測図：<a href="https://wata909.github.io/habs_mirror/" target="_blank">農研機構農業環境研究部門</a>';
 
 function baseStyle(kind) {
   const sources = {
     pale: { type: "raster", tiles: [GSI_PALE], tileSize: 256, maxzoom: 18, attribution: GSI_ATTR },
-    rapid: { type: "raster", tiles: [RAPID], tileSize: 256, scheme: "tms", minzoom: 8, maxzoom: 16, attribution: RAPID_ATTR },
+    rapid: { type: "raster", url: RAPID, tileSize: 256, attribution: RAPID_ATTR },
   };
   const layers = [{ id: "bg", type: "background", paint: { "background-color": "#efe9dc" } }];
   if (kind === "now") {

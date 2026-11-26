@@ -85,7 +85,7 @@ main に push すると、GitHub Actions（`.github/workflows/pages.yml`）が�
 ## データの出典
 
 - 汽車の時刻表・運賃：松永武英編『鉄道汽車便覧表』松陰堂、明治18年5月（国立国会図書館デジタルコレクション、パブリックドメイン）。品川線開業時の時刻表：官報 第499号、明治18年3月4日（同）
-- 迅速測図：農研機構農業環境研究部門「歴史的農業環境閲覧システム」（CC BY 2.1 JP）
+- 迅速測図：農研機構農業環境研究部門「歴史的農業環境閲覧システム」（CC BY 2.1 JP）。タイルは [historical-topomaps-jp](https://source.coop/wata909/historical-topomaps-jp) の PMTiles（`kanto_rapid.pmtiles`）から読む（農研機構のタイル配信は 2026-12-11 に停止）
 - 地図：国土地理院 地理院タイル（淡色地図）
 - 現在の駅座標：© OpenStreetMap contributors（ODbL）
 - 名所の画像：Wikimedia Commons から取得（`public/data/spot-images.json` に作品名・作者・所蔵・権利を記録し、カードにクレジットを表示）。浮世絵・錦絵（歌川広重、小林清親ほか）と古写真が中心で、明治・江戸の絵や写真がない場合だけ今の写真を使う
